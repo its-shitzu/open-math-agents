@@ -1,0 +1,993 @@
+import OMAReductions.R_oeis_a230252_R1
+
+/-! Finite verification for oeis-a230252.R1 (range 2..890). -/
+
+set_option maxHeartbeats 2000000 in
+private lemma sola230252_c0 : ∀ n : ℕ, 2 ≤ n → n ≤ 101 →
+    ∃ x y : ℕ, 0 < x ∧ 0 < y ∧ x + y = n ∧ (2 * x + 1).Prime ∧
+      (x ^ 2 + x + 1).Prime ∧ (y ^ 2 + y + 1).Prime
+  := by
+  intro n hnlo hnhi
+  interval_cases n
+  · exact ⟨1, 1, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 2, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 3, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 3, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 5, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 6, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 6, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 8, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 8, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 8, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨6, 6, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 12, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 12, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 14, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 15, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 15, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 17, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 17, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 17, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 20, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 21, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 21, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 21, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 24, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 24, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 24, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 27, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 27, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 27, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨14, 17, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨5, 27, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨6, 27, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 33, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 33, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 33, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨20, 17, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨5, 33, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 38, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 38, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 38, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 41, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 41, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 41, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨21, 24, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨5, 41, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨6, 41, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨15, 33, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨8, 41, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨33, 17, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 50, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 50, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 50, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨21, 33, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 54, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 54, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 54, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 57, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 57, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 59, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 59, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 59, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 62, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 62, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 62, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨33, 33, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 66, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 66, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 66, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 69, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 69, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 71, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 71, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 71, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨6, 69, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 75, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 75, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 77, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 78, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 78, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 80, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 80, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 80, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨6, 78, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨5, 80, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨6, 80, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨21, 66, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨8, 80, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨14, 75, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 89, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 90, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 90, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 90, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨5, 89, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨5, 90, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨6, 90, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨8, 89, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨8, 90, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨21, 78, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 99, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 99, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+
+set_option maxHeartbeats 2000000 in
+private lemma sola230252_c1 : ∀ n : ℕ, 102 ≤ n → n ≤ 201 →
+    ∃ x y : ℕ, 0 < x ∧ 0 < y ∧ x + y = n ∧ (2 * x + 1).Prime ∧
+      (x ^ 2 + x + 1).Prime ∧ (y ^ 2 + y + 1).Prime
+  := by
+  intro n hnlo hnhi
+  interval_cases n
+  · exact ⟨1, 101, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 101, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 101, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨6, 99, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 105, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 105, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 105, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨8, 101, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨5, 105, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 110, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 111, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 111, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 111, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨5, 110, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨5, 111, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨6, 111, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 117, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 117, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 119, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 119, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 119, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨6, 117, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨5, 119, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨6, 119, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨15, 111, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨8, 119, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨50, 78, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨54, 75, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨20, 110, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨14, 117, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 131, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 131, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 131, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨69, 66, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨5, 131, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨6, 131, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨21, 117, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 138, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 138, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 138, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 141, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 141, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 143, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 143, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 143, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨6, 141, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 147, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 147, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 147, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 150, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 150, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 150, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 153, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 153, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 155, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 155, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 155, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨6, 153, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨5, 155, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨6, 155, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 161, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 162, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 162, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 164, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 164, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 164, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 167, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 168, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 168, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 168, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨5, 167, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨5, 168, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 173, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 173, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 173, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 176, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 176, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 176, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨33, 147, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨5, 176, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨6, 176, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨15, 168, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨8, 176, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨21, 164, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨33, 153, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨14, 173, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨15, 173, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 188, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 189, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 189, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 189, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 192, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 192, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 194, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 194, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 194, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨6, 192, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨5, 194, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨6, 194, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨33, 168, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+
+set_option maxHeartbeats 2000000 in
+private lemma sola230252_c2 : ∀ n : ℕ, 202 ≤ n → n ≤ 301 →
+    ∃ x y : ℕ, 0 < x ∧ 0 < y ∧ x + y = n ∧ (2 * x + 1).Prime ∧
+      (x ^ 2 + x + 1).Prime ∧ (y ^ 2 + y + 1).Prime
+  := by
+  intro n hnlo hnhi
+  interval_cases n
+  · exact ⟨8, 194, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨14, 189, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 203, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 203, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 203, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 206, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 206, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 206, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 209, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 209, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 209, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨21, 192, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨5, 209, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨6, 209, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 215, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 215, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 215, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 218, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 218, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 218, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨33, 189, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨5, 218, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨6, 218, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨33, 192, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨8, 218, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨21, 206, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨75, 153, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨14, 215, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨15, 215, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨69, 162, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 231, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 231, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 231, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨20, 215, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨5, 231, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 236, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 236, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 236, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨78, 162, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨5, 236, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨6, 236, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨54, 189, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨8, 236, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨14, 231, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 245, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 246, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 246, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 246, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨5, 245, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨5, 246, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨6, 246, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨8, 245, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨8, 246, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨105, 150, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨20, 236, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨21, 236, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨69, 189, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨14, 245, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨14, 246, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨15, 246, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨89, 173, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨54, 209, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨33, 231, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨20, 245, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨20, 246, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 266, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 266, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 266, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨78, 192, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨5, 266, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨6, 266, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 272, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 272, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 272, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨138, 138, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨5, 272, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨6, 272, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 278, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 279, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 279, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 279, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨5, 278, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨5, 279, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨6, 279, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨8, 278, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨8, 279, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 287, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 288, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 288, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 290, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 290, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 290, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 293, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 293, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 293, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨105, 192, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨5, 293, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨6, 293, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨21, 279, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨8, 293, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+
+set_option maxHeartbeats 2000000 in
+private lemma sola230252_c3 : ∀ n : ℕ, 302 ≤ n → n ≤ 401 →
+    ∃ x y : ℕ, 0 < x ∧ 0 < y ∧ x + y = n ∧ (2 * x + 1).Prime ∧
+      (x ^ 2 + x + 1).Prime ∧ (y ^ 2 + y + 1).Prime
+  := by
+  intro n hnlo hnhi
+  interval_cases n
+  · exact ⟨14, 288, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨15, 288, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨14, 290, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨15, 290, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨75, 231, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨14, 293, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨15, 293, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨21, 288, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 309, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 309, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 309, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨20, 293, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨5, 309, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 314, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 314, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 314, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨168, 150, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨5, 314, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨6, 314, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨33, 288, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨8, 314, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨14, 309, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨15, 309, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨89, 236, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨33, 293, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨138, 189, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨14, 314, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨15, 314, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 329, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 329, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 329, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 332, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 332, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 332, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨90, 246, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 336, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 336, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 336, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨8, 332, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨5, 336, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨6, 336, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 342, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 342, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 344, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 344, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 344, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨6, 342, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 348, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 348, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 348, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 351, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 351, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 351, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨41, 314, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨5, 351, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨6, 351, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 357, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 357, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 357, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨89, 272, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨5, 357, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨6, 357, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨20, 344, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨8, 357, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨15, 351, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨89, 278, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨20, 348, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨21, 348, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 369, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 369, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 369, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨41, 332, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨5, 369, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨6, 369, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨89, 287, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨8, 369, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨21, 357, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 378, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 378, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 378, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 381, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 381, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 383, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 383, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 383, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨6, 381, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨5, 383, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨6, 383, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨21, 369, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨8, 383, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨14, 378, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 392, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 392, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 392, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 395, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 395, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 395, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 398, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 398, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 398, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+
+set_option maxHeartbeats 2000000 in
+private lemma sola230252_c4 : ∀ n : ℕ, 402 ≤ n → n ≤ 501 →
+    ∃ x y : ℕ, 0 < x ∧ 0 < y ∧ x + y = n ∧ (2 * x + 1).Prime ∧
+      (x ^ 2 + x + 1).Prime ∧ (y ^ 2 + y + 1).Prime
+  := by
+  intro n hnlo hnhi
+  interval_cases n
+  · exact ⟨21, 381, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 402, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 402, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 404, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 405, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 405, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 405, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨5, 404, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨5, 405, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨6, 405, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨8, 404, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨8, 405, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨33, 381, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 414, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 414, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 416, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 416, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 416, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨6, 414, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨5, 416, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨6, 416, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨21, 402, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨8, 416, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨20, 405, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨21, 405, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 426, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 426, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 426, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨14, 416, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨5, 426, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨6, 426, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨41, 392, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨8, 426, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 434, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 435, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 435, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 435, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨5, 434, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨5, 435, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨6, 435, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨8, 434, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨8, 435, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨75, 369, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨41, 404, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨20, 426, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨21, 426, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 447, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 447, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 447, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨119, 332, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨5, 447, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨6, 447, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 453, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 453, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 455, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 456, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 456, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 456, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨5, 455, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨5, 456, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨6, 456, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨8, 455, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨8, 456, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨453, 12, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨50, 416, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨14, 453, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨15, 453, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨14, 455, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨14, 456, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨15, 456, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨89, 383, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨20, 453, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨21, 453, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨20, 455, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨20, 456, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 476, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 476, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 476, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨33, 447, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨5, 476, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨6, 476, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨69, 414, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨8, 476, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨50, 435, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨33, 453, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨89, 398, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨33, 455, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨33, 456, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 489, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 489, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 489, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨89, 404, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨5, 489, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨6, 489, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 495, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 495, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 495, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨155, 344, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨5, 495, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 500, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+
+set_option maxHeartbeats 2000000 in
+private lemma sola230252_c5 : ∀ n : ℕ, 502 ≤ n → n ≤ 601 →
+    ∃ x y : ℕ, 0 < x ∧ 0 < y ∧ x + y = n ∧ (2 * x + 1).Prime ∧
+      (x ^ 2 + x + 1).Prime ∧ (y ^ 2 + y + 1).Prime
+  := by
+  intro n hnlo hnhi
+  interval_cases n
+  · exact ⟨2, 500, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 500, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨15, 489, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨5, 500, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨6, 500, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨54, 453, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨8, 500, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨14, 495, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨15, 495, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨119, 392, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨78, 434, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 512, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 512, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 512, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨21, 495, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨5, 512, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨6, 512, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 518, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 518, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 518, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨33, 489, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨5, 518, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨6, 518, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨69, 456, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 525, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 525, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 525, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨131, 398, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨5, 525, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 530, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 531, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 531, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 533, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 533, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 533, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨6, 531, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 537, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 537, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 537, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 540, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 540, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 540, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨14, 530, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨5, 540, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨6, 540, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨14, 533, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨8, 540, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨54, 495, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨20, 530, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨14, 537, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 551, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 551, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 551, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 554, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 554, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 554, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨21, 537, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨5, 554, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨6, 554, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 560, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 560, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 560, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨33, 531, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨5, 560, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨6, 560, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 566, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 567, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 567, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 567, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨5, 566, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨5, 567, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 572, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 572, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 572, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨141, 435, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨5, 572, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨6, 572, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨54, 525, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 579, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 579, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 579, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 582, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 582, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 584, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 584, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 584, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨6, 582, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨5, 584, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨6, 584, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨54, 537, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨8, 584, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨14, 579, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨15, 579, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨41, 554, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨14, 582, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨15, 582, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨14, 584, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨15, 584, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨21, 579, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨41, 560, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+
+set_option maxHeartbeats 2000000 in
+private lemma sola230252_c6 : ∀ n : ℕ, 602 ≤ n → n ≤ 701 →
+    ∃ x y : ℕ, 0 < x ∧ 0 < y ∧ x + y = n ∧ (2 * x + 1).Prime ∧
+      (x ^ 2 + x + 1).Prime ∧ (y ^ 2 + y + 1).Prime
+  := by
+  intro n hnlo hnhi
+  interval_cases n
+  · exact ⟨20, 582, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨21, 582, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 603, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 603, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 605, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 605, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 605, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨6, 603, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 609, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 609, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 609, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 612, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 612, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 612, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨50, 566, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨5, 612, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨6, 612, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨14, 605, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨8, 612, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨54, 567, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 621, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 621, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 621, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 624, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 624, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 626, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 626, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 626, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨6, 624, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨5, 626, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨6, 626, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨21, 612, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨8, 626, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨14, 621, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 635, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 635, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 635, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨15, 624, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨5, 635, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨6, 635, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨21, 621, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 642, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 642, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 644, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 644, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 644, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨6, 642, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨5, 644, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨6, 644, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨69, 582, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨8, 644, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨41, 612, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨33, 621, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨20, 635, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨14, 642, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨15, 642, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨14, 644, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨15, 644, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨78, 582, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨89, 572, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨20, 642, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨21, 642, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨20, 644, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨21, 644, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨54, 612, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨41, 626, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨33, 635, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 668, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 668, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 668, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 671, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 671, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 671, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨33, 642, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨5, 671, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨6, 671, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 677, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 677, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 677, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨69, 612, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨5, 677, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨6, 677, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨75, 609, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨8, 677, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨15, 671, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 686, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 686, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 686, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨69, 621, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨5, 686, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨6, 686, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨69, 624, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨8, 686, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨69, 626, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨54, 642, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 696, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 696, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 696, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨14, 686, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨5, 696, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+
+set_option maxHeartbeats 2000000 in
+private lemma sola230252_c7 : ∀ n : ℕ, 702 ≤ n → n ≤ 801 →
+    ∃ x y : ℕ, 0 < x ∧ 0 < y ∧ x + y = n ∧ (2 * x + 1).Prime ∧
+      (x ^ 2 + x + 1).Prime ∧ (y ^ 2 + y + 1).Prime
+  := by
+  intro n hnlo hnhi
+  interval_cases n
+  · exact ⟨1, 701, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 701, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 701, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨138, 567, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨5, 701, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨6, 701, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨99, 609, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨8, 701, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨14, 696, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨15, 696, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨41, 671, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨69, 644, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨90, 624, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨14, 701, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨15, 701, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨21, 696, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨41, 677, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨33, 686, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨78, 642, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 720, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 720, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 720, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨89, 635, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨5, 720, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨6, 720, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 726, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 726, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 728, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 728, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 728, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨6, 726, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨5, 728, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨6, 728, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨15, 720, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 735, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 735, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 735, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨155, 584, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨5, 735, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨6, 735, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨14, 728, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨8, 735, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 743, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 743, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 743, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨21, 726, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 747, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 747, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 747, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨8, 743, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨5, 747, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨6, 747, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨119, 635, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨8, 747, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 755, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 755, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 755, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨33, 726, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨5, 755, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨6, 755, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 761, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 762, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 762, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 762, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨5, 761, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨5, 762, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨6, 762, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 768, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 768, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 768, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨554, 218, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨5, 768, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 773, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 773, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 773, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨15, 762, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨5, 773, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨6, 773, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨33, 747, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨8, 773, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨14, 768, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 782, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 782, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 782, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 785, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 785, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 785, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨21, 768, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨5, 785, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨6, 785, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨168, 624, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 792, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 792, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 792, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨14, 782, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨5, 792, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨6, 792, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 798, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 798, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 798, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+
+set_option maxHeartbeats 2000000 in
+private lemma sola230252_c8 : ∀ n : ℕ, 802 ≤ n → n ≤ 890 →
+    ∃ x y : ℕ, 0 < x ∧ 0 < y ∧ x + y = n ∧ (2 * x + 1).Prime ∧
+      (x ^ 2 + x + 1).Prime ∧ (y ^ 2 + y + 1).Prime
+  := by
+  intro n hnlo hnhi
+  interval_cases n
+  · exact ⟨1, 801, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 801, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 801, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨20, 785, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨5, 801, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨6, 801, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨131, 677, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨8, 801, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨75, 735, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨50, 761, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨14, 798, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 812, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 812, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 812, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨15, 801, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨5, 812, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨6, 812, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 818, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 819, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 819, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 819, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨5, 818, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨5, 819, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨6, 819, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 825, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 825, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 827, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 827, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 827, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨6, 825, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨5, 827, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨6, 827, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨15, 819, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨8, 827, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨54, 782, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 836, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 836, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 836, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 839, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 839, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 839, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨75, 768, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨5, 839, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨6, 839, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨21, 825, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 846, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 846, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 846, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨14, 836, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨5, 846, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨6, 846, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨14, 839, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨8, 846, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨54, 801, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 855, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 855, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 857, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 857, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 857, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 860, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 860, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 860, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨138, 726, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 864, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 864, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 864, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨8, 860, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨5, 864, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨6, 864, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨14, 857, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨8, 864, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨54, 819, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨14, 860, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨15, 860, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 875, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 875, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 875, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨1, 878, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨2, 878, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨3, 878, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨90, 792, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨5, 878, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨6, 878, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨21, 864, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨8, 878, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨41, 846, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨33, 855, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨14, 875, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+  · exact ⟨15, 875, by decide, by decide, by decide, by norm_num, by norm_num, by norm_num⟩
+
+set_option maxHeartbeats 2000000 in
+theorem OMA.solution : OMA.R_oeis_a230252_R1.H1 := by
+  intro n hgt hle
+  by_cases hb0 : n ≤ 101
+  · exact sola230252_c0 n (by omega) hb0
+  · have hb0 : 101 < n := not_le.mp hb0
+    by_cases hb1 : n ≤ 201
+    · exact sola230252_c1 n (by omega) hb1
+    · have hb1 : 201 < n := not_le.mp hb1
+      by_cases hb2 : n ≤ 301
+      · exact sola230252_c2 n (by omega) hb2
+      · have hb2 : 301 < n := not_le.mp hb2
+        by_cases hb3 : n ≤ 401
+        · exact sola230252_c3 n (by omega) hb3
+        · have hb3 : 401 < n := not_le.mp hb3
+          by_cases hb4 : n ≤ 501
+          · exact sola230252_c4 n (by omega) hb4
+          · have hb4 : 501 < n := not_le.mp hb4
+            by_cases hb5 : n ≤ 601
+            · exact sola230252_c5 n (by omega) hb5
+            · have hb5 : 601 < n := not_le.mp hb5
+              by_cases hb6 : n ≤ 701
+              · exact sola230252_c6 n (by omega) hb6
+              · have hb6 : 701 < n := not_le.mp hb6
+                by_cases hb7 : n ≤ 801
+                · exact sola230252_c7 n (by omega) hb7
+                · have hb7 : 801 < n := not_le.mp hb7
+                  exact sola230252_c8 n (by omega) hle
